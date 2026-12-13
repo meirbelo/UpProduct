@@ -1,0 +1,15 @@
+
+node_modules/
+npm-debug.log
+.env
+.env.*
+.git
+.gitignore
+Dockerfile
+docker-compose.yml
+coverage
+dist
+.nyc_output
+.vscode
+.idea
+.DS_Store
