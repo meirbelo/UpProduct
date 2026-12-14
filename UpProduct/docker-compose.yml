@@ -8,9 +8,12 @@ services:
     restart: always
     ports:
       - "3000:3000"
+      - "5555:5555"
     depends_on:
       db:
         condition: service_healthy
+
+    command: sh -c "npx prisma migrate deploy && npm run dev"
     env_file:
       - ./server/.env
     volumes:
@@ -30,7 +33,7 @@ services:
       - postgres_data:/var/lib/postgresql/data
 
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d upproduct"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 5
