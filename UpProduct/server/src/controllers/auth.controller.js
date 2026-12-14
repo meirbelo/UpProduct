@@ -1,9 +1,42 @@
-export const registerUser = async (req,res, next) => {
-    // const {name, email,password} = req.body
-    //call validator service to check 
-    //check if no email already register
 
-    //call service to register user 
+import { registerUserService,loginUserService } from "../services/auth.service.js";
 
-    res.send("auth controller register")
+export const registerUserController = async (req,res) => {
+
+    try {
+        const user = await registerUserService(req.body)
+        console.log(user)
+        return res.status(201).json({
+            success: true,
+            message: 'Utilisateur créé avec succès',
+            data: user,
+        });
+    }
+    catch(error){
+        console.error('Registration error:', error);
+        return res.status(error.statusCode || 500).json({
+            success: false,
+            message: error.message || "Une erreur est survenue lors de l'inscription",
+        });
+    }
+}
+
+export const loginUserController = async (req,res) => {
+
+    try {
+        const user = await loginUserService(req.body)
+
+        return res.status(200).json({
+            success: true,
+            message: 'Connexion reussi',
+            data: user,
+        });
+    }
+    catch(error){
+        console.error('Registration error:', error);
+        return res.status(error.statusCode || 500).json({
+            success: false,
+            message: error.message || "mot de passe ou email incorrect",
+        });
+    }
 }
