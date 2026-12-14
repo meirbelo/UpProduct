@@ -1,0 +1,22 @@
+
+# Environment variables
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Docker environment files
+docker/.env
+docker/.env.*
+!docker/.env.example
+
+# Node
+node_modules/
+npm-debug.log*
+
+# Build
+dist/
+build/
+
+# Expo
+.expo/
