@@ -2,10 +2,8 @@
 import { registerUserService,loginUserService } from "../services/auth.service.js";
 
 export const registerUserController = async (req,res) => {
-
     try {
-        const user = await registerUserService(req.body)
-        console.log(user)
+        const user = await registerUserService(req.body);
         return res.status(201).json({
             success: true,
             message: 'Utilisateur créé avec succès',
@@ -14,18 +12,22 @@ export const registerUserController = async (req,res) => {
     }
     catch(error){
         console.error('Registration error:', error);
-        return res.status(error.statusCode || 500).json({
+
+        const statusCode = error.statusCode || 500;
+
+        return res.status(statusCode).json({
             success: false,
-            message: error.message || "Une erreur est survenue lors de l'inscription",
+            message: statusCode >= 500
+                ? "Une erreur est survenue lors de l'inscription."
+                : error.message,
         });
     }
-}
+};
 
 export const loginUserController = async (req,res) => {
 
-    try {
+    try {        
         const user = await loginUserService(req.body)
-
         return res.status(200).json({
             success: true,
             message: 'Connexion reussi',
