@@ -11,7 +11,7 @@ export const registerUserService = async(userData) => {
 
       if(existingUser) {
         const error = new Error('Cette adresse email est déjà utilisée')
-        error.statutCode = 409;
+        error.statusCode = 409;
         throw error;
       }
       const hashedPassword =  await bcrypt.hash(password, 10)
@@ -67,7 +67,7 @@ export const loginUserService = async(userData) => {
     })
     if(!user)  {
         const error =  new Error("Email ou mot de passe incorrect")
-        error.statutCode = 401
+        error.statusCode = 401
         throw error;
     }
     const isPasswordValid = await bcrypt.compare(password, user.password)
