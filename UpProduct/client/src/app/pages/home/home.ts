@@ -1,26 +1,15 @@
-import { Component, inject,signal } from '@angular/core';
-import { ApiService } from '../../core/services/api.service';
+import { Component, inject } from '@angular/core';
+import { AuthService } from '../../core/services/auth.service';
 
 @Component({
-  imports: [],
   selector: 'app-home',
   standalone: true,
-  styleUrl: './home.css',
+  imports: [],
   templateUrl: './home.html',
+  styleUrl: './home.css',
 })
 export class Home {
-  private apiService = inject(ApiService)
-  response = signal('')
+  private authService = inject(AuthService);
 
-  ngOnInit() {
-    this.apiService.getTest().subscribe({
-      next:(data: any) => {
-        this.response.set(data.message)
-      },
-      error: (error) => {
-        console.error("API Error:", error);
-        this.response.set("Erreur de communication avec le backend")
-      }
-    })
-  }
+  readonly user = this.authService.user;
 }
