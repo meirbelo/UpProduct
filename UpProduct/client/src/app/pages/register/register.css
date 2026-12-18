@@ -1,0 +1,400 @@
+:host {
+  display: block;
+  min-height: 100vh;
+  font-family: Arial, Helvetica, sans-serif;
+  color: #20233a;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.auth-layout {
+  display: grid;
+  grid-template-columns: 40% 60%;
+  min-height: 100vh;
+}
+
+/* LEFT PANEL */
+
+.auth-sidebar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: 38px 42px;
+  color: white;
+  background: #22266b;
+}
+
+.brand-logo {
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: white;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.logo-icon {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border-radius: 7px;
+  color: #25286e;
+  background: #b9ef70;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.sidebar-content {
+  z-index: 1;
+  max-width: 390px;
+  margin-top: -30px;
+}
+
+.sidebar-badge {
+  display: inline-block;
+  margin-bottom: 24px;
+  padding: 7px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+}
+
+.sidebar-content h1 {
+  margin: 0 0 14px;
+  font-size: clamp(29px, 3vw, 40px);
+  line-height: 1.08;
+  font-weight: 750;
+  letter-spacing: -1.2px;
+}
+
+.sidebar-description {
+  max-width: 320px;
+  margin-bottom: 35px;
+  color: #c4c8e8;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.benefits-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.benefits-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #e2e4f5;
+  font-size: 12px;
+}
+
+.benefit-icon {
+  display: grid;
+  width: 21px;
+  height: 21px;
+  place-items: center;
+  border-radius: 6px;
+  color: #d3e6ff;
+  background: rgba(255, 255, 255, 0.13);
+  font-size: 12px;
+}
+
+.sidebar-footer {
+  z-index: 1;
+  color: #9298ca;
+  font-size: 8px;
+  letter-spacing: 0.5px;
+}
+
+/* DECORATIVE CIRCLES */
+
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.circle-top {
+  top: -90px;
+  right: -80px;
+  width: 230px;
+  height: 230px;
+  background: rgba(93, 94, 190, 0.22);
+}
+
+.circle-bottom {
+  right: -95px;
+  bottom: 80px;
+  width: 230px;
+  height: 230px;
+  background: rgba(93, 94, 190, 0.28);
+}
+
+/* RIGHT PANEL */
+
+.auth-main {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding: 40px 24px;
+  background: #f7f8fc;
+}
+
+.register-card {
+  width: 100%;
+  max-width: 440px;
+  padding: 34px 32px;
+  border: 1px solid #f0f0f5;
+  border-radius: 9px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(30, 35, 75, 0.08);
+}
+
+.form-header {
+  margin-bottom: 25px;
+}
+
+.form-header h2 {
+  margin: 0 0 7px;
+  color: #22243a;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.form-header p {
+  margin: 0;
+  color: #85889a;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* FORM */
+
+.form-group {
+  margin-bottom: 17px;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #34364b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  height: 39px;
+  padding: 0 12px;
+  border: 1px solid #e6e7ee;
+  border-radius: 5px;
+  outline: none;
+  color: #292b40;
+  background: #ffffff;
+  font-family: inherit;
+  font-size: 11px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.form-group input::placeholder {
+  color: #b4b6c2;
+}
+
+.form-group input:focus {
+  border-color: #373b91;
+  box-shadow: 0 0 0 3px rgba(55, 59, 145, 0.08);
+}
+
+/* ROLE SELECTOR */
+
+.role-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+}
+
+.role-option {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+  padding: 10px 9px;
+  border: 1px solid #e8e8f0;
+  border-radius: 6px;
+  background: white;
+  text-align: left;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.role-option:hover {
+  border-color: #a4a5d4;
+}
+
+.role-option.selected {
+  border-color: #373b91;
+  background: #f1f1fc;
+}
+
+.role-icon {
+  display: grid;
+  flex-shrink: 0;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.tester-icon {
+  color: #ffffff;
+  background: #393d91;
+}
+
+.brand-icon {
+  color: #34377e;
+  background: #dfe0fa;
+}
+
+.role-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.role-text strong {
+  color: #303248;
+  font-size: 10px;
+}
+
+.role-text small {
+  color: #9294a4;
+  font-size: 8px;
+}
+
+/* SUBMIT */
+
+.submit-button {
+  width: 100%;
+  height: 40px;
+  margin-top: 2px;
+  border: none;
+  border-radius: 5px;
+  color: white;
+  background: #373b91;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.submit-button:hover:not(:disabled) {
+  background: #292d78;
+}
+
+.submit-button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.login-link {
+  margin: 16px 0 12px;
+  color: #85889a;
+  text-align: center;
+  font-size: 10px;
+}
+
+.login-link a,
+.terms a {
+  color: #373b91;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-link a:hover,
+.terms a:hover {
+  text-decoration: underline;
+}
+
+.terms {
+  margin: 0;
+  color: #a1a2ae;
+  text-align: center;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.error-message {
+  margin: 0 0 12px;
+  color: #d33b48;
+  font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .auth-layout {
+    grid-template-columns: 35% 65%;
+  }
+
+  .auth-sidebar {
+    padding: 30px 25px;
+  }
+
+  .sidebar-content h1 {
+    font-size: 29px;
+  }
+
+  .register-card {
+    max-width: 420px;
+  }
+}
+
+@media (max-width: 650px) {
+  .auth-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .auth-sidebar {
+    min-height: 230px;
+    padding: 24px;
+  }
+
+  .sidebar-content {
+    margin: 35px 0 15px;
+  }
+
+  .sidebar-content h1 {
+    font-size: 27px;
+  }
+
+  .sidebar-description,
+  .benefits-list,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .auth-main {
+    padding: 30px 18px;
+  }
+
+  .register-card {
+    padding: 28px 22px;
+  }
+}

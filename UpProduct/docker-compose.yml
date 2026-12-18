@@ -11,10 +11,26 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    command: sh -c "npx prisma migrate deploy && npm run dev"
     env_file:
       - ./server/.env
     volumes:
       - ./server/src:/usr/local/app/src
+
+  prisma-studio:
+    build:
+      context: ./server
+      dockerfile: Dockerfile
+    container_name: upproduct-prisma-studio
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5555:5555"
+    depends_on:
+      db:
+        condition: service_healthy
+    command: npx prisma studio --hostname 0.0.0.0 --port 5555 --browser none
+    env_file:
+      - ./server/.env
 
   db:
     image: postgres:17
@@ -28,9 +44,8 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
-
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d upproduct"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 5
