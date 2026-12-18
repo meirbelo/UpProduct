@@ -1,0 +1,243 @@
+<div class="auth-layout">
+
+  <!-- Panneau gauche -->
+  <section class="auth-sidebar">
+
+    <a routerLink="/" class="brand-logo">
+      <span class="logo-icon">U</span>
+      <span>UpProduct</span>
+    </a>
+
+    <div class="sidebar-content">
+
+      <span class="sidebar-badge">
+        POUR LES MARQUES ET TESTEURS
+      </span>
+
+      <h1>
+        Les bons produits<br />
+        méritent de vrais<br />
+        avis.
+      </h1>
+
+      <p class="sidebar-description">
+        Découvrez, testez et partagez vos expériences
+        avec les produits qui comptent.
+      </p>
+
+      <ul class="benefits-list">
+        <li>
+          <span class="benefit-icon">✓</span>
+          Des retours authentiques
+        </li>
+
+        <li>
+          <span class="benefit-icon">✓</span>
+          Des produits testés en conditions réelles
+        </li>
+
+        <li>
+          <span class="benefit-icon">✓</span>
+          Une communauté engagée
+        </li>
+      </ul>
+
+    </div>
+
+    <div class="sidebar-footer">
+      UPPRODUCT · © 2026 TOUS DROITS RÉSERVÉS
+    </div>
+
+    <div class="circle circle-top"></div>
+    <div class="circle circle-bottom"></div>
+
+  </section>
+
+
+  <!-- Panneau droit -->
+  <section class="auth-main">
+
+    <div class="register-card">
+
+      <div class="form-header">
+        <h2>Créez votre compte</h2>
+
+        <p>
+          Rejoignez la communauté UpProduct en quelques étapes.
+        </p>
+      </div>
+
+
+      <form (ngSubmit)="onSubmit()" #registerForm="ngForm">
+
+        <!-- Choix du rôle -->
+        <div class="form-group">
+
+          <label>Vous êtes...</label>
+
+          <div class="role-options">
+
+            <button
+              type="button"
+              class="role-option"
+              [class.selected]="form.role === 'TESTER'"
+              (click)="selectRole('TESTER')"
+            >
+              <span class="role-icon tester-icon">T</span>
+
+              <span class="role-text">
+                <strong>Testeur</strong>
+                <small>Je teste des produits</small>
+              </span>
+            </button>
+
+
+            <button
+              type="button"
+              class="role-option"
+              [class.selected]="form.role === 'BRAND'"
+              (click)="selectRole('BRAND')"
+            >
+              <span class="role-icon brand-icon">M</span>
+
+              <span class="role-text">
+                <strong>Marque</strong>
+                <small>Je propose mes produits</small>
+              </span>
+            </button>
+
+          </div>
+        </div>
+
+
+        <!-- Nom complet -->
+        <div class="form-group">
+
+          <label for="name">Nom complet</label>
+
+          <input
+            id="name"
+            type="text"
+            name="name"
+            [(ngModel)]="form.name"
+            placeholder="Votre nom et prénom"
+            autocomplete="name"
+            required
+          />
+          @if (submitted && fieldErrors['name']) {
+  <p class="text-red-500 text-xs">
+    {{ fieldErrors['name'] }}
+  </p>
+}
+
+        </div>
+
+
+        <!-- Email -->
+        <div class="form-group">
+
+          <label for="email">Adresse e-mail</label>
+
+          <input
+            id="email"
+            type="email"
+            name="email"
+            [(ngModel)]="form.email"
+            placeholder="vous@exemple.fr"
+            autocomplete="email"
+            required
+          />
+          @if (submitted && fieldErrors['email']) {
+  <p class="text-red-500 text-xs">
+    {{ fieldErrors['email'] }}
+  </p>
+}
+
+        </div>
+
+
+        <!-- Nom de la marque -->
+        @if (form.role === 'BRAND') {
+          <div class="form-group">
+
+            <label for="brandName">Nom de la marque</label>
+
+            <input
+              id="brandName"
+              type="text"
+              name="brandName"
+              [(ngModel)]="form.brandName"
+              placeholder="Ex. : Maison Lune"
+              required
+            />
+            @if (submitted && fieldErrors['brandName']) {
+  <p class="text-red-500 text-xs">
+    {{ fieldErrors['brandName'] }}
+  </p>
+}
+
+          </div>
+        }
+
+
+        <!-- Mot de passe -->
+        <div class="form-group">
+
+          <label for="password">Mot de passe</label>
+
+          <input
+            id="password"
+            type="password"
+            name="password"
+            [(ngModel)]="form.password"
+            placeholder="8 caractères minimum"
+            autocomplete="new-password"
+            minlength="8"
+            required
+          />
+          @if (submitted && fieldErrors['password']) {
+  <p class="text-red-500 text-xs">
+    {{ fieldErrors['password'] }}
+  </p>
+}
+
+        </div>
+
+
+        <!-- Erreur -->
+        @if (errorMessage) {
+          <p class="error-message">
+            {{ errorMessage }}
+          </p>
+        }
+
+
+        <!-- Bouton -->
+        <button
+          type="submit"
+          class="submit-button"
+          [disabled]="isLoading"
+        >
+          {{ isLoading ? 'Création en cours...' : 'Créer mon compte' }}
+        </button>
+
+
+        <p class="login-link">
+          Vous avez déjà un compte ?
+          <a routerLink="/login">Se connecter</a>
+        </p>
+
+        <p class="terms">
+          En créant un compte, vous acceptez nos
+          <a href="#">Conditions d'utilisation</a>
+          et notre
+          <a href="#">Politique de confidentialité</a>.
+        </p>
+
+      </form>
+
+    </div>
+
+  </section>
+
+</div>

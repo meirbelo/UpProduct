@@ -6,9 +6,17 @@ import { environment } from "../../../environments/environment.development";
     providedIn: 'root'
 })
 export class ApiService {
-    private http = inject(HttpClient)
+  private http = inject(HttpClient);
 
-    getTest() {
-        return this.http.get(`${environment.apiUrl}/auth/test`)
-    }
+  post<T>(endpoint: string, data: unknown) {
+    return this.http.post<T>(
+      `${environment.apiUrl}${endpoint}`,
+      data
+    );
+  }
+  get<T>(endpoint: string) {
+    return this.http.get<T>(
+      `${environment.apiUrl}${endpoint}`
+    );
+  }
 }
